@@ -96,7 +96,7 @@ async function checkStaticWhatsApp(page) {
     const link = links.nth(index);
     const text = await link.getAttribute("data-wa-text");
     const href = await link.getAttribute("href");
-    const expected = "https://wa.me/50400000000?text=" + encodeURIComponent(text);
+    const expected = "https://wa.me/50433957261?text=" + encodeURIComponent(text);
     assert(href === expected, "WhatsApp inesperado:\n" + href + "\nesperado:\n" + expected);
   }
   return total;
@@ -104,7 +104,7 @@ async function checkStaticWhatsApp(page) {
 
 async function roundTrip(href) {
   const decoded = new URL(href).searchParams.get("text");
-  const again = "https://wa.me/50400000000?text=" + encodeURIComponent(decoded);
+  const again = "https://wa.me/50433957261?text=" + encodeURIComponent(decoded);
   assert(href === again, "el texto no quedó codificado con encodeURIComponent:\n" + href);
   assert(decoded.includes("sitio de demostración"), "el mensaje no marca la demo");
   return decoded;
@@ -212,7 +212,7 @@ async function exercise(browser, viewport, label, shot) {
   const popup = await popupPromise;
   const abierto = await page.evaluate(() => window.__ultimoWhatsApp);
   assert(
-    abierto.startsWith("https://wa.me/50400000000?text="),
+    abierto.startsWith("https://wa.me/50433957261?text="),
     "window.open no usó wa.me: " + abierto
   );
   await roundTrip(abierto);
@@ -225,7 +225,7 @@ async function exercise(browser, viewport, label, shot) {
   assert(text.includes("2026"), text);
   assert(text.includes("Hora: 10:30 a.m."), text);
   assert(text.includes("Notas: Sin prisa"), text);
-  assert(popup.url().includes("50400000000"), "popup: " + popup.url());
+  assert(popup.url().includes("50433957261"), "popup: " + popup.url());
   await popup.close();
   const overflowBarber = await page.evaluate(
     () => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1
@@ -283,7 +283,7 @@ async function exercise(browser, viewport, label, shot) {
   const quotePopup = await popupQuote;
   const abiertoQuote = await page.evaluate(() => window.__ultimoWhatsApp);
   assert(
-    abiertoQuote.startsWith("https://wa.me/50400000000?text="),
+    abiertoQuote.startsWith("https://wa.me/50433957261?text="),
     "window.open no usó wa.me: " + abiertoQuote
   );
   await roundTrip(abiertoQuote);
@@ -294,7 +294,7 @@ async function exercise(browser, viewport, label, shot) {
   assert(quoteText.includes("Año: 2015"), quoteText);
   assert(quoteText.includes("dano-demo.png"), quoteText);
   assert(/agregarla en este chat de WhatsApp/i.test(quoteText), quoteText);
-  assert(quotePopup.url().includes("50400000000"), "popup cotización: " + quotePopup.url());
+  assert(quotePopup.url().includes("50433957261"), "popup cotización: " + quotePopup.url());
   await quotePopup.close();
   page.off("request", onRequest);
   assert(

@@ -35,10 +35,10 @@ Cada demo tiene **una** constante, nada más:
 - `taller/js/config.js`
 
 ```javascript
-const WHATSAPP_NUMBER = "50400000000";
+const WHATSAPP_NUMBER = "50433957261";
 ```
 
-Reemplazá `50400000000` por el número del negocio: código de país y los 8 dígitos del celular, todo junto, sin `+`, espacios ni guiones. Para Honduras el código es 504.
+El valor actual es el WhatsApp de CotitoHN (`+504 3395-7261` en texto legible). Para otro negocio, usá código de país y los 8 dígitos del celular, todo junto, sin `+`, espacios ni guiones. Para Honduras el código es 504.
 
 Al cargar la página, el JavaScript arma los enlaces `https://wa.me/NUMERO?text=...` con `encodeURIComponent`. No hace falta pegar el número en el HTML.
 
@@ -73,7 +73,7 @@ El taller repite esa base (servicios “desde L …”, galería, horarios, mapa
 python3 scripts/validar.py
 ```
 
-Revisa el pie de página, que el HTML cierre bien, que los enlaces internos existan y que el WhatsApp de demostración sea el placeholder.
+Revisa el pie de página, que el HTML cierre bien, que los enlaces internos existan y que el WhatsApp apunte al número configurado en `js/config.js`.
 
 La prueba en navegador (consola, enlaces y mensajes de WhatsApp en móvil 390×844 y en escritorio) está en `scripts/probar.mjs`. Hace falta Node y Playwright, y usa el Chrome del sistema:
 
@@ -90,7 +90,7 @@ Las imágenes son SVG dibujados para estas demos. No hay fotos de stock ni enlac
 
 - No hay backend. La reserva y la cotización no se guardan: solo abren WhatsApp.
 - Las fotos de la cotización no se adjuntan solas. La persona tiene que agregarlas en el chat.
-- El número `50400000000` no recibe mensajes. Hay que cambiarlo antes de usar la demo con un cliente de verdad.
+- Los formularios envían al WhatsApp configurado en `js/config.js` (actualmente CotitoHN, `50433957261`).
 - El mapa es un iframe de Google apuntando a “Tegucigalpa, Honduras”. Necesita internet y puede mostrar el aviso de cookies de Google. No marca un local real.
 - Los precios, horarios y la colonia “Demostración” son ficticios.
 - No hay pagos, inventario ni confirmación de que el mensaje se haya enviado.
