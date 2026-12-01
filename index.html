@@ -4,38 +4,54 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Demos de venta — CotitoHN</title>
-  <meta name="description" content="Dos sitios de demostración ficticios de CotitoHN: una barbería y un taller automotriz, para mostrar por WhatsApp.">
+  <meta name="description" content="Dos sitios de demostración ficticios de CotitoHN: la barbería de Lito Cárcamo en la Kennedy y el taller de Marvin Pavón en la Satélite.">
+  <meta name="theme-color" content="#f4efe6">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/BluuNext-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="barberia/img/corte-800.avif" type="image/avif" fetchpriority="high" imagesrcset="barberia/img/corte-800.avif 800w, barberia/img/corte-1600.avif 1600w" imagesizes="(min-width: 900px) 58vw, 100vw">
   <link rel="stylesheet" href="css/portada.css">
 </head>
 <body>
   <a class="skip" href="#contenido">Saltar al contenido</a>
-  <p class="demo-ribbon">DEMO</p>
-  <main id="contenido" class="wrap">
-    <header>
-      <p class="marca">CotitoHN · estudio digital</p>
-      <h1>Demos de venta</h1>
-      <p class="lede">Dos ejemplos ficticios para mostrar por WhatsApp cómo se vería el sitio de un negocio local. Los precios, la dirección y el teléfono no son reales.</p>
+  <div class="topbar">
+    <p class="demo-ribbon">DEMO</p>
+  </div>
+  <main id="contenido">
+    <header class="apertura">
+      <p class="estudio">CotitoHN, estudio digital en Honduras</p>
+      <h1>Dos fichas para mandar por WhatsApp.</h1>
+      <p class="lede">No son de un cliente. Lito Cárcamo y Marvin Pavón, las colonias y los precios en lempiras están inventados. Las fotos tienen licencia libre y son de otros lugares. El botón de cada demo abre el WhatsApp de CotitoHN.</p>
     </header>
-    <ul class="tarjetas">
-      <li>
-        <a href="barberia/">
-          <h2>Barbería Demo CotitoHN</h2>
-          <p>Cortes, barba, horarios y reserva por WhatsApp. Precios de muestra en lempiras.</p>
-          <span>Ver la demo</span>
-        </a>
-      </li>
-      <li>
-        <a href="taller/">
-          <h2>Taller Demo CotitoHN</h2>
-          <p>Servicios, comparador de antes y después, y cotización con fotos por WhatsApp.</p>
-          <span>Ver la demo</span>
-        </a>
-      </li>
-    </ul>
+    <div class="folio">
+      <a class="folio-barber" href="barberia/">
+        <picture>
+          <source type="image/avif" srcset="barberia/img/corte-800.avif 800w, barberia/img/corte-1600.avif 1600w" sizes="(min-width: 900px) 58vw, 100vw">
+          <source type="image/webp" srcset="barberia/img/corte-800.webp 800w, barberia/img/corte-1600.webp 1600w" sizes="(min-width: 900px) 58vw, 100vw">
+          <img src="barberia/img/corte-800.webp" width="1600" height="2133" alt="Barbero cortando el cabello en un local de Cancún, foto de la demo de Don Lito." fetchpriority="high">
+        </picture>
+        <div class="folio-texto">
+          <h2>Don Lito, en la Kennedy</h2>
+          <p>Corte clásico a L 150. Tegucigalpa. La reserva sale escrita en WhatsApp.</p>
+          <span>Ver la barbería</span>
+        </div>
+      </a>
+      <a class="folio-taller" href="taller/">
+        <div class="folio-texto">
+          <h2>Pavón, en la Satélite</h2>
+          <p>Un panel desde L 1,800. San Pedro Sula. La cotización, con fotos, va al chat.</p>
+          <span>Ver el taller</span>
+        </div>
+        <picture>
+          <source type="image/avif" srcset="taller/img/mosaico-800.avif 800w, taller/img/mosaico-1600.avif 1600w" sizes="(min-width: 900px) 34vw, 46vw">
+          <source type="image/webp" srcset="taller/img/mosaico-800.webp 800w, taller/img/mosaico-1600.webp 1600w" sizes="(min-width: 900px) 34vw, 46vw">
+          <img src="taller/img/mosaico-800.webp" width="1600" height="2133" alt="Puerta de mosaico amarillo con letrero de taller mecánico, foto de la demo de Pavón." loading="lazy" decoding="async">
+        </picture>
+      </a>
+    </div>
   </main>
   <footer class="site-footer">
     <p>Sitio de demostración — CotitoHN</p>
+    <p><a href="docs/creditos-fotos.md">Créditos de las fotos</a></p>
   </footer>
 </body>
 </html>

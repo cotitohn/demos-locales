@@ -104,9 +104,64 @@ function iniciarReserva() {
   });
 }
 
+function cargarScript(src) {
+  return new Promise(function (resolve, reject) {
+    var script = document.createElement("script");
+    script.src = src;
+    script.onload = function () { resolve(); };
+    script.onerror = function () { reject(new Error(src)); };
+    document.body.appendChild(script);
+  });
+}
+
+function iniciarMovimiento() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (navigator.connection && navigator.connection.saveData) return;
+  var base = document.body.getAttribute("data-vendor") || "../vendor/gsap/";
+  var corto = window.matchMedia("(max-width: 700px)").matches;
+  cargarScript(base + "gsap.min.js")
+    .then(function () { return cargarScript(base + "ScrollTrigger.min.js"); })
+    .then(function () { return cargarScript(base + "SplitText.min.js"); })
+    .then(function () {
+      if (!window.gsap || !window.ScrollTrigger || !window.SplitText) return;
+      gsap.registerPlugin(ScrollTrigger, SplitText);
+      var titulo = document.querySelector("[data-split]");
+      if (titulo) {
+        var partes = new SplitText(titulo, { type: "chars", aria: "auto" });
+        gsap.from(partes.chars, {
+          y: 12,
+          duration: corto ? 0.3 : 0.48,
+          stagger: 0.012,
+          ease: "power3.out",
+          immediateRender: false,
+          scrollTrigger: { trigger: titulo, start: "top 88%" }
+        });
+      }
+      var pista = document.querySelector(".tira-pista");
+      var ventana = document.querySelector(".tira-ventana");
+      if (pista && ventana) {
+        gsap.to(pista, {
+          x: function () {
+            return Math.min(0, ventana.clientWidth - pista.scrollWidth);
+          },
+          ease: "none",
+          scrollTrigger: {
+            trigger: ".tira",
+            start: "top 72%",
+            end: "bottom 40%",
+            scrub: true,
+            invalidateOnRefresh: true
+          }
+        });
+      }
+    })
+    .catch(function () {});
+}
+
 document.addEventListener("DOMContentLoaded", function () {
   assertNumero();
   aplicarEnlaces();
   iniciarMenu();
   iniciarReserva();
+  iniciarMovimiento();
 });

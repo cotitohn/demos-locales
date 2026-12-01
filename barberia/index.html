@@ -3,23 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Barbería Demo CotitoHN</title>
-  <meta name="description" content="Demo ficticia de una barbería en Tegucigalpa: servicios en lempiras, galería, horarios y reserva por WhatsApp.">
-  <meta name="theme-color" content="#1c140f">
+  <title>Don Lito — barbería en la Kennedy (demo)</title>
+  <meta name="description" content="Demo de CotitoHN: barbería ficticia de Lito Cárcamo en la Colonia Kennedy, Tegucigalpa. Precios en lempiras y reserva por WhatsApp.">
+  <meta name="theme-color" content="#f3ecdf">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../fonts/BluuNext-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="img/corte-800.avif" type="image/avif" fetchpriority="high" imagesrcset="img/corte-800.avif 800w, img/corte-1600.avif 1600w" imagesizes="(min-width: 900px) 44vw, 100vw">
   <link rel="stylesheet" href="css/styles.css">
+  <script>document.documentElement.classList.add("js");</script>
 </head>
-<body>
+<body data-vendor="../vendor/gsap/">
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <div class="topbar">
     <p class="demo-ribbon">DEMO</p>
     <header class="site-header">
-      <div class="wrap header-inner">
-        <a class="brand" href="./">Barbería Demo <span>CotitoHN</span></a>
+      <div class="barra">
+        <a class="brand" href="./">Don Lito</a>
         <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="menu">Menú</button>
-        <nav id="menu" class="nav" aria-label="Secciones">
+        <nav id="menu" aria-label="Secciones">
           <a href="#servicios">Servicios</a>
-          <a href="#galeria">Galería</a>
+          <a href="#tira">La tira</a>
+          <a href="#esquina">La esquina</a>
           <a href="#horarios">Horarios</a>
           <a href="#ubicacion">Ubicación</a>
           <a href="#reserva">Reservar</a>
@@ -30,109 +34,124 @@
 
   <main id="contenido">
     <section class="hero">
-      <div class="wrap hero-grid">
-        <div>
-          <p class="kicker">Tegucigalpa · datos ficticios</p>
-          <h1>El turno se reserva en un mensaje</h1>
-          <p class="lede">Cortes, barba y buen trato en una barbería de demostración. Los precios están en lempiras para mostrar cómo se vería tu negocio.</p>
-          <div class="acciones">
-            <a class="btn btn-primario" href="#reserva" data-wa-text="Hola, quiero reservar un turno en la Barbería Demo CotitoHN.">Reservar por WhatsApp</a>
-            <a class="btn btn-secundario" href="#servicios">Ver precios</a>
-          </div>
+      <div class="hero-texto">
+        <p class="lugar">Colonia Kennedy, Tegucigalpa</p>
+        <h1>Lito Cárcamo corta en la silla de la ventana.</h1>
+        <p class="lede">Media cuadra abajo del mercado. Esta página es una demo de CotitoHN: Lito, la dirección y los precios son ficticios. El turno se pediría por WhatsApp.</p>
+        <a class="btn" href="#reserva" data-wa-text="Hola, quiero reservar un turno en la Barbería Demo CotitoHN.">Reservar por WhatsApp</a>
+      </div>
+      <div class="hero-foto">
+        <picture>
+          <source type="image/avif" srcset="img/corte-800.avif 800w, img/corte-1600.avif 1600w" sizes="(min-width: 900px) 44vw, 100vw">
+          <source type="image/webp" srcset="img/corte-800.webp 800w, img/corte-1600.webp 1600w" sizes="(min-width: 900px) 44vw, 100vw">
+          <img src="img/corte-800.webp" width="1600" height="2133" alt="Barbero de espaldas cortando a un cliente bajo luz fluorescente, en un local de Cancún. Foto de demostración: no es la silla de Lito." fetchpriority="high">
+        </picture>
+        <p class="boleto">Corte clásico <strong>L 150</strong></p>
+      </div>
+    </section>
+
+    <section id="servicios" class="seccion">
+      <div class="wrap carta-layout">
+        <div class="carta-nota">
+          <h2>La lista de la pared</h2>
+          <p>Precios de muestra, en lempiras. No es la carta de un local abierto. El corte y la barba van juntos porque así está escrito en esta ficha, no porque haya una promoción.</p>
         </div>
-        <img src="img/hero.svg" width="800" height="600" alt="Ilustración de demostración: silla de barbero, poste y tijeras" fetchpriority="high">
-      </div>
-    </section>
-
-    <section id="servicios" class="seccion seccion-papel">
-      <div class="wrap">
-        <h2>Servicios y precios</h2>
-        <p class="intro">Lista de muestra. No es una oferta real ni corresponde a un local existente.</p>
-        <ul class="precios">
-          <li>
-            <div class="precio-fila">
-              <h3>Corte clásico</h3>
-              <p class="precio">L 150</p>
-            </div>
-            <p>Tijera o máquina, contorno y peinado sencillo.</p>
-          </li>
-          <li>
-            <div class="precio-fila">
-              <h3>Corte y barba</h3>
-              <p class="precio">L 220</p>
-            </div>
-            <p>Corte completo más perfilado de barba.</p>
-          </li>
-          <li>
-            <div class="precio-fila">
-              <h3>Barba</h3>
-              <p class="precio">L 100</p>
-            </div>
-            <p>Perfilado con toalla caliente de demostración.</p>
-          </li>
-          <li>
-            <div class="precio-fila">
-              <h3>Corte para niño</h3>
-              <p class="precio">L 120</p>
-            </div>
-            <p>Hasta 10 años, con calma y sin afán.</p>
-          </li>
-          <li>
-            <div class="precio-fila">
-              <h3>Tinte</h3>
-              <p class="precio">L 350</p>
-            </div>
-            <p>Cobertura de canas. El tono se conversa en el local.</p>
-          </li>
-          <li>
-            <div class="precio-fila">
-              <h3>Tratamiento capilar</h3>
-              <p class="precio">L 180</p>
-            </div>
-            <p>Hidratación y masaje de cuero cabelludo.</p>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <section id="galeria" class="seccion">
-      <div class="wrap">
-        <h2>Galería</h2>
-        <p class="intro">Ilustraciones hechas para esta demo. No son fotos de un negocio real.</p>
-        <ul class="galeria">
-          <li>
-            <figure>
-              <img src="img/silla.svg" width="800" height="600" alt="Ilustración de una silla de barbero sobre fondo oscuro" loading="lazy" decoding="async">
-              <figcaption>La silla</figcaption>
-            </figure>
-          </li>
-          <li>
-            <figure>
-              <img src="img/tijeras.svg" width="800" height="600" alt="Ilustración de unas tijeras de barbero" loading="lazy" decoding="async">
-              <figcaption>Tijera y detalle</figcaption>
-            </figure>
-          </li>
-          <li>
-            <figure>
-              <img src="img/barba.svg" width="800" height="600" alt="Ilustración de un perfil con barba recortada" loading="lazy" decoding="async">
-              <figcaption>Perfilado de barba</figcaption>
-            </figure>
-          </li>
-          <li>
-            <figure>
-              <img src="img/peine.svg" width="800" height="600" alt="Ilustración de un peine y un frasco de producto" loading="lazy" decoding="async">
-              <figcaption>Peine y producto</figcaption>
-            </figure>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <section id="horarios" class="seccion seccion-papel">
-      <div class="wrap dos">
         <div>
-          <h2>Horarios</h2>
-          <p class="intro">Horario inventado para la demostración. No hay citas reales.</p>
+          <article class="destacado">
+            <h3>Corte y barba</h3>
+            <p>Tijera o máquina, y la barba perfilada con toalla caliente de la demo.</p>
+            <p class="precio">L 220</p>
+          </article>
+          <ul class="carta">
+            <li>
+              <h3>Corte clásico</h3>
+              <p>Tijera o máquina, contorno y peinado sencillo.</p>
+              <p class="precio">L 150</p>
+            </li>
+            <li>
+              <h3>Barba</h3>
+              <p>Solo perfilado. Sin corte de cabello.</p>
+              <p class="precio">L 100</p>
+            </li>
+            <li>
+              <h3>Corte para niño</h3>
+              <p>Hasta 10 años, con calma.</p>
+              <p class="precio">L 120</p>
+            </li>
+            <li>
+              <h3>Tinte</h3>
+              <p>Cobertura de canas. El tono se conversa en la silla.</p>
+              <p class="precio">L 350</p>
+            </li>
+            <li>
+              <h3>Tratamiento capilar</h3>
+              <p>Hidratación y masaje de cuero cabelludo.</p>
+              <p class="precio">L 180</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="tira" class="tira">
+      <div class="wrap tira-cabeza">
+        <h2 id="tira-titulo" data-split>La tira de la silla</h2>
+        <p>Al bajar, las fotos se corren de lado, como si pasaras junto a la silla. Son tres locales de verdad —La Habana, Santiago de Cuba y un degradado con licencia libre— y ninguno es la Kennedy. La demo todavía no tiene fotos de Lito.</p>
+      </div>
+      <div class="tira-ventana">
+        <ul class="tira-pista">
+          <li>
+            <figure>
+              <picture>
+                <source type="image/avif" srcset="img/ventana-800.avif 800w, img/ventana-1600.avif 1600w" sizes="(min-width: 900px) 28rem, 78vw">
+                <source type="image/webp" srcset="img/ventana-800.webp 800w, img/ventana-1600.webp 1600w" sizes="(min-width: 900px) 28rem, 78vw">
+                <img src="img/ventana-800.webp" width="1600" height="1067" alt="Ventana de una barbería en La Habana con un letrero de cartón que dice Barbero y un corte adentro." loading="lazy" decoding="async">
+              </picture>
+              <figcaption>La Habana. Letrero de cartón, no de Lito.</figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure>
+              <picture>
+                <source type="image/avif" srcset="img/sillas-800.avif 800w, img/sillas-1600.avif 1600w" sizes="(min-width: 900px) 44rem, 92vw">
+                <source type="image/webp" srcset="img/sillas-800.webp 800w, img/sillas-1600.webp 1600w" sizes="(min-width: 900px) 44rem, 92vw">
+                <img src="img/sillas-800.webp" width="1600" height="1200" alt="Interior de una barbería en Santiago de Cuba en 2003: sillas de metal, pelo en el piso y dos personas atendiendo." loading="lazy" decoding="async">
+              </picture>
+              <figcaption>Santiago de Cuba, 2003. Pelo en el piso de verdad.</figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure>
+              <picture>
+                <source type="image/avif" srcset="img/degradado-800.avif 800w, img/degradado-1600.avif 1024w" sizes="(min-width: 900px) 26rem, 70vw">
+                <source type="image/webp" srcset="img/degradado-800.webp 800w, img/degradado-1600.webp 1024w" sizes="(min-width: 900px) 26rem, 70vw">
+                <img src="img/degradado-800.webp" width="1024" height="1280" alt="Perfil de un corte con degradado a la mitad. Foto de demostración, no es un cliente de esta ficha." loading="lazy" decoding="async">
+              </picture>
+              <figcaption>El degradado que la lista cobra dentro del corte.</figcaption>
+            </figure>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="esquina" class="esquina">
+      <figure>
+        <picture>
+          <source type="image/avif" srcset="img/esquina-800.avif 800w, img/esquina-1600.avif 1600w" sizes="100vw">
+          <source type="image/webp" srcset="img/esquina-800.webp 800w, img/esquina-1600.webp 1600w" sizes="100vw">
+          <img src="img/esquina-800.webp" width="1600" height="1066" alt="Esquina de la Peluquería Francesa en Santiago de Chile: fachada amarilla, ladrillo y un letrero pintado. No es la Kennedy." loading="lazy" decoding="async">
+        </picture>
+        <figcaption class="wrap">
+          <p>La Peluquería Francesa, en Santiago de Chile. Sirve para ver cómo se planta una barbería en una esquina. No es el local de la Colonia Kennedy.</p>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section id="horarios" class="seccion">
+      <div class="wrap horario-layout">
+        <div>
+          <h2>Horario de la ficha</h2>
+          <p class="intro">Inventado para la demostración. El lunes la silla de esta página no abre.</p>
           <table>
             <caption>Horario de atención de la demo</caption>
             <thead>
@@ -143,43 +162,46 @@
             </thead>
             <tbody>
               <tr>
-                <th scope="row">Lunes a viernes</th>
+                <th scope="row">Martes a viernes</th>
                 <td>9:00 a.m. – 7:00 p.m.</td>
               </tr>
               <tr>
                 <th scope="row">Sábado</th>
-                <td>8:00 a.m. – 5:00 p.m.</td>
+                <td>8:00 a.m. – 6:00 p.m.</td>
               </tr>
               <tr>
-                <th scope="row">Domingo</th>
+                <th scope="row">Lunes y domingo</th>
                 <td>Cerrado</td>
               </tr>
             </tbody>
           </table>
         </div>
         <div id="ubicacion">
-          <h2>Ubicación</h2>
+          <h2>Dónde quedaría</h2>
           <address>
-            Colonia Demostración<br>
+            Media cuadra abajo del mercado<br>
+            Colonia Kennedy<br>
             Tegucigalpa, Francisco Morazán<br>
             Honduras
           </address>
-          <p class="intro">Dirección ficticia. El mapa muestra una zona genérica de Tegucigalpa, no un local real.</p>
+          <p class="intro">Dirección ficticia. El mapa marca la colonia, no un local.</p>
           <iframe
             class="mapa"
-            title="Mapa de demostración: zona genérica de Tegucigalpa, Honduras"
-            src="https://maps.google.com/maps?q=Tegucigalpa%2C%20Honduras&amp;hl=es&amp;z=12&amp;output=embed"
+            title="Mapa de demostración: Colonia Kennedy, Tegucigalpa, Honduras. No marca un local real."
+            src="https://maps.google.com/maps?q=Colonia%20Kennedy%2C%20Tegucigalpa%2C%20Honduras&amp;hl=es&amp;z=14&amp;output=embed"
             loading="lazy"
-            referrerpolicy="no-referrer"></iframe>
-          <p><a href="https://www.google.com/maps?q=Tegucigalpa%2C%20Honduras" rel="noopener noreferrer">Abrir la zona en Google Maps</a></p>
+            referrerpolicy="no-referrer"
+            width="640"
+            height="360"></iframe>
+          <p><a href="https://www.google.com/maps?q=Colonia%20Kennedy%2C%20Tegucigalpa%2C%20Honduras" rel="noopener noreferrer">Abrir la colonia en Google Maps</a></p>
         </div>
       </div>
     </section>
 
-    <section id="reserva" class="seccion">
+    <section id="reserva" class="seccion reserva">
       <div class="wrap estrecho">
-        <h2 id="titulo-reserva">Reservá tu turno</h2>
-        <p class="intro">El formulario no guarda nada en un servidor. Al enviarlo se abre WhatsApp con el mensaje listo para que lo mandés.</p>
+        <h2 id="titulo-reserva">Pedí la silla</h2>
+        <p class="intro">El formulario no guarda nada. Al enviarlo se abre WhatsApp con el mensaje listo.</p>
         <noscript>
           <p class="aviso">Sin JavaScript el mensaje no se arma solo. Escribinos con el botón de WhatsApp y contanos el servicio, la fecha y la hora.</p>
         </noscript>
@@ -214,7 +236,7 @@
             <label for="notas">Notas</label>
             <textarea id="notas" name="notas" maxlength="280" rows="3" placeholder="Opcional. Ej. prefiero tijera."></textarea>
           </div>
-          <button type="submit" class="btn btn-primario">Enviar reserva por WhatsApp</button>
+          <button type="submit" class="btn">Enviar reserva por WhatsApp</button>
         </form>
         <div id="resultado" class="resultado" hidden>
           <p><strong>Listo.</strong> Abrimos WhatsApp con tu reserva. Si la ventana no apareció, usá el enlace.</p>
@@ -228,16 +250,12 @@
     <div class="wrap">
       <p>Sitio de demostración — CotitoHN</p>
       <p class="legal">Precios, horarios, dirección y teléfono en la ficha son ficticios. WhatsApp de CotitoHN: +504 3395-7261.</p>
+      <p>Fotos con licencia libre, de otros lugares. <a href="../docs/creditos-fotos.md">Créditos de las fotos</a>.</p>
       <p><a href="../">Volver a las demos</a></p>
     </div>
   </footer>
 
-  <a class="wa-float" href="#reserva" data-wa-text="Hola, vi la Barbería Demo CotitoHN y quiero información.">
-    <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-      <path fill="currentColor" d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-4 3v-3H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/>
-    </svg>
-    <span>WhatsApp</span>
-  </a>
+  <a class="wa-float" href="#reserva" data-wa-text="Hola, vi la Barbería Demo CotitoHN y quiero información.">WhatsApp</a>
 
   <script src="js/config.js"></script>
   <script src="js/main.js"></script>
