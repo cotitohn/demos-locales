@@ -120,8 +120,8 @@ def check_asset(page: Path, url: str, line: int) -> None:
     if parsed.scheme in {"http", "https"}:
         if parsed.netloc not in ALLOWED_HOSTS:
             fail(f"{page.relative_to(ROOT)}:{line} enlace externo no permitido: {url}")
-        if parsed.netloc == "wa.me" and not parsed.path.strip("/").startswith("50400000000"):
-            fail(f"{page.relative_to(ROOT)}:{line} WhatsApp distinto del placeholder: {url}")
+        if parsed.netloc == "wa.me" and not parsed.path.strip("/").startswith("50433957261"):
+            fail(f"{page.relative_to(ROOT)}:{line} WhatsApp distinto del número de CotitoHN: {url}")
         return
     if parsed.scheme not in {"",}:
         fail(f"{page.relative_to(ROOT)}:{line} esquema no permitido: {url}")
@@ -194,8 +194,8 @@ def check_whatsapp() -> None:
         config = (ROOT / site / "js" / "config.js").read_text(encoding="utf-8")
         mains = (ROOT / site / "js" / "main.js").read_text(encoding="utf-8")
         assigns = re.findall(r"const\s+WHATSAPP_NUMBER\s*=\s*\"(\d+)\"", config)
-        if assigns != ["50400000000"]:
-            fail(f"{site}/js/config.js debe definir una sola constante WHATSAPP_NUMBER = \"50400000000\"")
+        if assigns != ["50433957261"]:
+            fail(f"{site}/js/config.js debe definir una sola constante WHATSAPP_NUMBER = \"50433957261\"")
         if "encodeURIComponent" not in mains or "https://wa.me/" not in mains:
             fail(f"{site}/js/main.js debe armar wa.me con encodeURIComponent")
         subprocess.run(
@@ -216,7 +216,7 @@ def check_whatsapp() -> None:
     ]
     blob = "\n".join(path.read_text(encoding="utf-8") for path in site_files)
     for match in re.finditer(r"504\d{8}", blob):
-        if match.group() != "50400000000":
+        if match.group() != "50433957261":
             fail(f"hay otro teléfono hondureño en el repo: {match.group()}")
     pages = "\n".join(path.read_text(encoding="utf-8") for path in site_files if path.suffix in {".html", ".js", ".css"})
     if "tel:" in pages.lower():
@@ -241,7 +241,7 @@ def main() -> int:
     print(f"- Pie «{FOOTER}» presente en las 3 páginas.")
     print("- HTML con etiquetas cerradas, alt, labels y viewport.")
     print("- Enlaces internos resueltos. Sin rutas absolutas del sitio.")
-    print("- WhatsApp placeholder 50400000000 y encodeURIComponent en cada demo.")
+    print("- WhatsApp 50433957261 (CotitoHN) y encodeURIComponent en cada demo.")
     print("- Sin analítica ni otro teléfono.")
     return 0
 
