@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es-HN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Taller Demo CotitoHN</title>
+  <meta name="description" content="Demo ficticia de un taller automotriz en Tegucigalpa: servicios, antes y después, y cotización por WhatsApp.">
+  <meta name="theme-color" content="#14202b">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <div class="topbar">
+    <p class="demo-ribbon">DEMO</p>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="./">Taller Demo <span>CotitoHN</span></a>
+        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="menu">Menú</button>
+        <nav id="menu" class="nav" aria-label="Secciones">
+          <a href="#servicios">Servicios</a>
+          <a href="#portafolio">Antes y después</a>
+          <a href="#galeria">Galería</a>
+          <a href="#horarios">Horarios</a>
+          <a href="#ubicacion">Ubicación</a>
+          <a href="#cotizacion">Cotizar</a>
+        </nav>
+      </div>
+    </header>
+  </div>
+
+  <main id="contenido">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="kicker">Tegucigalpa · datos ficticios</p>
+          <h1>Tu carro, listo para la calle</h1>
+          <p class="lede">Mecánica, frenos y pintura en un taller de demostración. Pedí la cotización por WhatsApp y adjuntá las fotos en el chat.</p>
+          <div class="acciones">
+            <a class="btn btn-primario" href="#cotizacion" data-wa-text="Hola, quiero cotizar un trabajo en el Taller Demo CotitoHN.">Pedir cotización</a>
+            <a class="btn btn-secundario" href="#portafolio">Ver antes y después</a>
+          </div>
+        </div>
+        <img src="img/hero.svg" width="800" height="600" alt="Ilustración de demostración: un carro en la bahía de un taller" fetchpriority="high">
+      </div>
+    </section>
+
+    <section id="servicios" class="seccion">
+      <div class="wrap">
+        <h2>Servicios</h2>
+        <p class="intro">Precios de muestra, “desde”, en lempiras. El trabajo real se cotiza según el daño. Nada de esto es una oferta de un taller existente.</p>
+        <ul class="servicios">
+          <li>
+            <p class="desde">desde</p>
+            <p class="precio">L 450</p>
+            <h3>Cambio de aceite y filtro</h3>
+            <p>Mano de obra de demostración y filtro común.</p>
+          </li>
+          <li>
+            <p class="desde">desde</p>
+            <p class="precio">L 800</p>
+            <h3>Pastillas de freno</h3>
+            <p>Revisión del eje y cambio de pastillas comunes.</p>
+          </li>
+          <li>
+            <p class="desde">desde</p>
+            <p class="precio">L 550</p>
+            <h3>Alineación y balanceo</h3>
+            <p>Para que el volante deje de jalonear.</p>
+          </li>
+          <li>
+            <p class="desde">desde</p>
+            <p class="precio">L 350</p>
+            <h3>Diagnóstico electrónico</h3>
+            <p>Lectura de fallos. El repuesto se cotiza aparte.</p>
+          </li>
+          <li>
+            <p class="desde">desde</p>
+            <p class="precio">L 1,800</p>
+            <h3>Enderezado y pintura</h3>
+            <p>Un panel. El precio sube si hay más daño.</p>
+          </li>
+          <li>
+            <p class="desde">desde</p>
+            <p class="precio">L 950</p>
+            <h3>Suspensión</h3>
+            <p>Revisión y piezas comunes de muestra.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="portafolio" class="seccion seccion-suave">
+      <div class="wrap">
+        <h2>Antes y después</h2>
+        <p class="intro">Ilustraciones, no fotos de trabajos reales. Deslizá la barra o usá las flechas del teclado.</p>
+        <div class="comparadores">
+          <figure class="ba">
+            <figcaption>Puerta delantera: abolladura y luego enderezado con pintura.</figcaption>
+            <div class="ba-frame" style="--pos: 55%">
+              <img src="img/despues-puerta.svg" width="800" height="500" alt="Después: ilustración de una puerta pareja, pintada" loading="lazy" decoding="async">
+              <div class="ba-before">
+                <img src="img/antes-puerta.svg" width="800" height="500" alt="Antes: ilustración de una puerta con abolladura y rayón" loading="lazy" decoding="async">
+              </div>
+            </div>
+            <div class="ba-leyendas" aria-hidden="true">
+              <span>Antes</span>
+              <span>Después</span>
+            </div>
+            <label class="ba-label" for="ba-puerta">Comparar la puerta. El porcentaje es cuánto se ve del antes.</label>
+            <input id="ba-puerta" class="ba-range" type="range" min="0" max="100" value="55">
+          </figure>
+          <figure class="ba">
+            <figcaption>Faro: mica opaca y luego mica clara.</figcaption>
+            <div class="ba-frame" style="--pos: 48%">
+              <img src="img/despues-faro.svg" width="800" height="500" alt="Después: ilustración de un faro claro" loading="lazy" decoding="async">
+              <div class="ba-before">
+                <img src="img/antes-faro.svg" width="800" height="500" alt="Antes: ilustración de un faro opaco y rayado" loading="lazy" decoding="async">
+              </div>
+            </div>
+            <div class="ba-leyendas" aria-hidden="true">
+              <span>Antes</span>
+              <span>Después</span>
+            </div>
+            <label class="ba-label" for="ba-faro">Comparar el faro. El porcentaje es cuánto se ve del antes.</label>
+            <input id="ba-faro" class="ba-range" type="range" min="0" max="100" value="48">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="galeria" class="seccion">
+      <div class="wrap">
+        <h2>Galería</h2>
+        <p class="intro">Dibujos de la demo para mostrar el tipo de trabajo. No hay fotos de clientes.</p>
+        <ul class="galeria">
+          <li>
+            <figure>
+              <img src="img/bahia.svg" width="800" height="600" alt="Ilustración de un carro elevado en una bahía de taller" loading="lazy" decoding="async">
+              <figcaption>Bahía de servicio</figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure>
+              <img src="img/aceite.svg" width="800" height="600" alt="Ilustración de un recipiente de aceite y una gota" loading="lazy" decoding="async">
+              <figcaption>Aceite y filtro</figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure>
+              <img src="img/frenos.svg" width="800" height="600" alt="Ilustración de un disco de freno y una pastilla" loading="lazy" decoding="async">
+              <figcaption>Frenos</figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure>
+              <img src="img/pintura.svg" width="800" height="600" alt="Ilustración de una pistola de pintura frente a un carro" loading="lazy" decoding="async">
+              <figcaption>Pintura de panel</figcaption>
+            </figure>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="horarios" class="seccion seccion-suave">
+      <div class="wrap dos">
+        <div>
+          <h2>Horarios</h2>
+          <p class="intro">Horario inventado. El taller de esta página no recibe carros de verdad.</p>
+          <table>
+            <caption>Horario de atención de la demo</caption>
+            <thead>
+              <tr>
+                <th scope="col">Día</th>
+                <th scope="col">Hora</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Lunes a viernes</th>
+                <td>7:30 a.m. – 5:00 p.m.</td>
+              </tr>
+              <tr>
+                <th scope="row">Sábado</th>
+                <td>7:30 a.m. – 12:00 m.</td>
+              </tr>
+              <tr>
+                <th scope="row">Domingo</th>
+                <td>Cerrado</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div id="ubicacion">
+          <h2>Ubicación</h2>
+          <address>
+            Colonia Demostración<br>
+            Tegucigalpa, Francisco Morazán<br>
+            Honduras
+          </address>
+          <p class="intro">Dirección ficticia. El mapa apunta a una zona genérica de Tegucigalpa, no a un taller real.</p>
+          <iframe
+            class="mapa"
+            title="Mapa de demostración: zona genérica de Tegucigalpa, Honduras"
+            src="https://maps.google.com/maps?q=Tegucigalpa%2C%20Honduras&amp;hl=es&amp;z=12&amp;output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer"></iframe>
+          <p><a href="https://www.google.com/maps?q=Tegucigalpa%2C%20Honduras" rel="noopener noreferrer">Abrir la zona en Google Maps</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="cotizacion" class="seccion">
+      <div class="wrap estrecho">
+        <h2 id="titulo-cotizacion">Pedí tu cotización</h2>
+        <p class="intro">No hay servidor: nada se guarda ni se sube. Al enviar se abre WhatsApp con el texto listo. Las fotos se quedan en tu teléfono; hay que adjuntarlas en el chat de WhatsApp.</p>
+        <noscript>
+          <p class="aviso">Sin JavaScript no se arman las miniaturas ni el mensaje. Escribinos por WhatsApp y adjuntá las fotos en el chat.</p>
+        </noscript>
+        <form id="form-cotizacion" aria-labelledby="titulo-cotizacion">
+          <div class="campo">
+            <label for="nombre">Nombre</label>
+            <input id="nombre" name="nombre" type="text" required maxlength="80" autocomplete="name" placeholder="Ej. Carlos Méndez">
+          </div>
+          <div class="campos-juntos">
+            <div class="campo">
+              <label for="vehiculo">Vehículo</label>
+              <input id="vehiculo" name="vehiculo" type="text" required maxlength="80" placeholder="Ej. Toyota Corolla">
+            </div>
+            <div class="campo">
+              <label for="anio">Año</label>
+              <input id="anio" name="anio" type="number" inputmode="numeric" required min="1980" max="2027" placeholder="2015">
+            </div>
+          </div>
+          <div class="campo">
+            <label for="dano">Descripción del daño</label>
+            <textarea id="dano" name="dano" required maxlength="500" rows="4" placeholder="Ej. abolladura en la puerta delantera derecha y el faro opaco."></textarea>
+          </div>
+          <div class="campo">
+            <input id="fotos" name="fotos" class="archivo-input" type="file" accept="image/*" multiple aria-describedby="ayuda-fotos">
+            <label for="fotos" class="btn btn-secundario">Elegir fotos del daño</label>
+            <p id="ayuda-fotos" class="ayuda">Elegí una o varias fotos. Solo se ven en esta página. Cuando se abra WhatsApp, adjuntálas vos con el clip del chat. No se envían solas.</p>
+          </div>
+          <ul id="miniaturas" class="miniaturas" aria-label="Miniaturas locales de las fotos elegidas"></ul>
+          <p id="resumen-fotos" class="ayuda" aria-live="polite"></p>
+          <button type="submit" class="btn btn-primario">Enviar cotización por WhatsApp</button>
+        </form>
+        <div id="resultado" class="resultado" hidden>
+          <p><strong>Listo.</strong> Abrimos WhatsApp con la cotización. Si la ventana no apareció, usá el enlace.</p>
+          <p>Las fotos no viajan en el enlace. Adjuntalas en el chat de WhatsApp, desde el clip, antes de mandar el mensaje.</p>
+          <p><a id="enlace-whatsapp" href="#cotizacion">Abrir WhatsApp de nuevo</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Sitio de demostración — CotitoHN</p>
+      <p class="legal">Precios, horarios, dirección y teléfono son ficticios. El número de WhatsApp es un placeholder.</p>
+      <p><a href="../">Volver a las demos</a></p>
+    </div>
+  </footer>
+
+  <a class="wa-float" href="#cotizacion" data-wa-text="Hola, vi el Taller Demo CotitoHN y quiero una cotización.">
+    <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path fill="currentColor" d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-4 3v-3H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/>
+    </svg>
+    <span>WhatsApp</span>
+  </a>
+
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
