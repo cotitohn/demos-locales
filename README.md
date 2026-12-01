@@ -63,9 +63,9 @@ El archivo `.nojekyll` de la raíz le dice a GitHub Pages que no procese el siti
 
 ## Qué incluye cada demo
 
-La barbería tiene portada con llamada a la acción, servicios con precio en lempiras, galería, horarios, mapa, botón flotante de WhatsApp y un formulario de reserva (nombre, servicio, fecha, hora y notas). Al enviar, se abre WhatsApp con el mensaje escrito.
+La barbería (Don Lito, Colonia Kennedy, Tegucigalpa) tiene la lista de precios en lempiras, la tira de fotos que se corre al bajar, horarios, mapa, botón de WhatsApp y un formulario de reserva (nombre, servicio, fecha, hora y notas). Al enviar, se abre WhatsApp con el mensaje escrito.
 
-El taller repite esa base (servicios “desde L …”, galería, horarios, mapa y WhatsApp) y suma un comparador de antes y después con deslizador, y un formulario de cotización (nombre, vehículo, año, daño y fotos). Las fotos solo se muestran como miniaturas en la página. Hay que adjuntarlas en el chat de WhatsApp; no se suben a ningún servidor.
+El taller (Pavón, Colonia Satélite, San Pedro Sula) tiene la orden con precios «desde L …», el deslizador de la cinta de enmascarar, horarios, mapa y un formulario de cotización (nombre, vehículo, año, daño y fotos). Las fotos de la cotización solo se muestran como miniaturas en la página. Hay que adjuntarlas en el chat de WhatsApp; no se suben a ningún servidor.
 
 ## Comprobaciones
 
@@ -73,26 +73,28 @@ El taller repite esa base (servicios “desde L …”, galería, horarios, mapa
 python3 scripts/validar.py
 ```
 
-Revisa el pie de página, que el HTML cierre bien, que los enlaces internos existan y que el WhatsApp apunte al número configurado en `js/config.js`.
+Revisa la banda DEMO, el pie, un solo `h1`, que el HTML cierre bien, que los enlaces internos existan y que el WhatsApp apunte al número configurado en `js/config.js`.
 
-La prueba en navegador (consola, enlaces y mensajes de WhatsApp en móvil 390×844 y en escritorio) está en `scripts/probar.mjs`. Hace falta Node y Playwright, y usa el Chrome del sistema:
+La prueba en navegador (consola, enlaces y mensajes de WhatsApp en 390×844 y 1440×900, también con `prefers-reduced-motion`) está en `scripts/probar.mjs`. Hace falta Node y Playwright, y usa el Chrome del sistema:
 
 ```bash
 npm install --no-save playwright
 node scripts/probar.mjs
 ```
 
-## Ilustraciones
+## Fotos, fuentes y movimiento
 
-Las imágenes son SVG dibujados para estas demos. No hay fotos de stock ni enlaces a imágenes externas, así que no hace falta un archivo de créditos.
+Las fotos tienen licencia libre de uso comercial, están en el repositorio en AVIF y WebP, y se acreditan en `docs/creditos-fotos.md`. No son de los locales ficticios. El criterio de diseño está en `docs/diseno.md` y lo que faltaría para un cliente real, en `docs/pendientes.md`.
+
+Las fuentes (Bluu Next, Sporting Grotesque y Libertinus Sans) y GSAP están en el repo, con su licencia. No hay CDN ni paso de build.
 
 ## Limitaciones
 
 - No hay backend. La reserva y la cotización no se guardan: solo abren WhatsApp.
 - Las fotos de la cotización no se adjuntan solas. La persona tiene que agregarlas en el chat.
 - Los formularios envían al WhatsApp configurado en `js/config.js` (actualmente CotitoHN, `50433957261`).
-- El mapa es un iframe de Google apuntando a “Tegucigalpa, Honduras”. Necesita internet y puede mostrar el aviso de cookies de Google. No marca un local real.
-- Los precios, horarios y la colonia “Demostración” son ficticios.
+- El mapa de la barbería apunta a la Colonia Kennedy, Tegucigalpa, y el del taller a la Colonia Satélite, San Pedro Sula. Necesitan internet y pueden mostrar el aviso de cookies de Google. No marcan un local real.
+- Los precios, los horarios, Lito Cárcamo y Marvin Pavón son ficticios.
 - No hay pagos, inventario ni confirmación de que el mensaje se haya enviado.
 - Si el navegador bloquea ventanas emergentes, el enlace “Abrir WhatsApp de nuevo” sirve para el mismo mensaje.
-- El comparador muestra ilustraciones, no trabajos reales de un taller.
+- El comparador del taller muestra dos fotos de dos lugares distintos, no el antes y el después de un mismo carro.

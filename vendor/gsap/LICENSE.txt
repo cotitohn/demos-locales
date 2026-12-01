@@ -1,0 +1,18 @@
+GSAP 3.15.0 (gsap.min.js, ScrollTrigger.min.js, SplitText.min.js)
+
+Copyright 2026, GreenSock. All rights reserved.
+Subject to the terms at https://gsap.com/standard-license
+
+Standard "No Charge" GSAP License
+Source: https://gsap.com/community/standard-license/
+
+The files in this folder are the official UMD builds from the public npm package
+`gsap@3.15.0`. They are self-hosted so the demos do not call a CDN.
+
+Permitted use, as published by Webflow for GSAP: a non-exclusive, worldwide
+license to use, reproduce, display, and implement GSAP on websites and other
+digital interfaces, including commercial projects. These demos are ordinary
+websites. They are not a visual animation builder that competes with Webflow.
+
+The readable terms are the ones at the URL above. Each minified file repeats
+the same copyright line.

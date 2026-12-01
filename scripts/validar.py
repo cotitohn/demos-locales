@@ -65,6 +65,7 @@ class PageParser(HTMLParser):
         self.has_viewport = False
         self.has_title = False
         self.lang = ""
+        self.h1 = 0
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         self._open(tag, attrs, void=tag in VOID)
@@ -81,6 +82,8 @@ class PageParser(HTMLParser):
             self.has_viewport = True
         if tag == "title":
             self.has_title = True
+        if tag == "h1":
+            self.h1 += 1
         if "id" in data:
             if data["id"] in self.ids:
                 fail(f"id duplicado #{data['id']} (línea {line})")
@@ -156,6 +159,8 @@ def check_page(page: Path) -> None:
     text = page.read_text(encoding="utf-8")
     if FOOTER not in text:
         fail(f"{page.relative_to(ROOT)} no tiene el pie exacto: {FOOTER}")
+    if 'class="demo-ribbon"' not in text or ">DEMO<" not in text:
+        fail(f"{page.relative_to(ROOT)} no tiene la banda DEMO")
     if not text.startswith("<!DOCTYPE html>"):
         fail(f"{page.relative_to(ROOT)} no empieza con <!DOCTYPE html>")
     lowered = text.lower()
@@ -174,6 +179,8 @@ def check_page(page: Path) -> None:
         fail(f"{page.relative_to(ROOT)} no tiene meta viewport")
     if not parser.has_title:
         fail(f"{page.relative_to(ROOT)} no tiene <title>")
+    if parser.h1 != 1:
+        fail(f"{page.relative_to(ROOT)} debe tener un solo h1 (hay {parser.h1})")
     for line in parser.imgs_missing_alt:
         fail(f"{page.relative_to(ROOT)}:{line} img sin alt")
     for line in parser.iframes_missing_title:
@@ -211,6 +218,7 @@ def check_whatsapp() -> None:
         for path in ROOT.rglob("*")
         if path.is_file()
         and ".git" not in path.parts
+        and "node_modules" not in path.parts
         and "scripts" not in path.parts
         and path.suffix in {".html", ".js", ".css", ".svg", ".md"}
     ]
@@ -239,7 +247,8 @@ def main() -> int:
         return 1
     print("Validación correcta.")
     print(f"- Pie «{FOOTER}» presente en las 3 páginas.")
-    print("- HTML con etiquetas cerradas, alt, labels y viewport.")
+    print("- HTML con etiquetas cerradas, un solo h1, alt, labels y viewport.")
+    print("- Banda DEMO presente.")
     print("- Enlaces internos resueltos. Sin rutas absolutas del sitio.")
     print("- WhatsApp 50433957261 (CotitoHN) y encodeURIComponent en cada demo.")
     print("- Sin analítica ni otro teléfono.")

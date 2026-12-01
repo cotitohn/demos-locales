@@ -3,24 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Taller Demo CotitoHN</title>
-  <meta name="description" content="Demo ficticia de un taller automotriz en Tegucigalpa: servicios, antes y después, y cotización por WhatsApp.">
-  <meta name="theme-color" content="#14202b">
+  <title>Taller Pavón — hojalatería en la Satélite (demo)</title>
+  <meta name="description" content="Demo de CotitoHN: taller ficticio de Marvin Pavón en la Colonia Satélite, San Pedro Sula. Precios desde, en lempiras, y cotización por WhatsApp.">
+  <meta name="theme-color" content="#f4f1ea">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../fonts/SportingGrotesque-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="img/mosaico-800.avif" type="image/avif" fetchpriority="high" imagesrcset="img/mosaico-800.avif 800w, img/mosaico-1600.avif 1600w" imagesizes="(min-width: 900px) 52vw, 100vw">
   <link rel="stylesheet" href="css/styles.css">
+  <script>document.documentElement.classList.add("js");</script>
 </head>
-<body>
+<body data-vendor="../vendor/gsap/">
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <div class="topbar">
     <p class="demo-ribbon">DEMO</p>
     <header class="site-header">
-      <div class="wrap header-inner">
-        <a class="brand" href="./">Taller Demo <span>CotitoHN</span></a>
+      <div class="barra">
+        <a class="brand" href="./">Pavón</a>
         <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="menu">Menú</button>
-        <nav id="menu" class="nav" aria-label="Secciones">
+        <nav id="menu" aria-label="Secciones">
           <a href="#servicios">Servicios</a>
-          <a href="#portafolio">Antes y después</a>
-          <a href="#galeria">Galería</a>
+          <a href="#portafolio">La cinta</a>
+          <a href="#banco">El banco</a>
           <a href="#horarios">Horarios</a>
           <a href="#ubicacion">Ubicación</a>
           <a href="#cotizacion">Cotizar</a>
@@ -31,142 +34,121 @@
 
   <main id="contenido">
     <section class="hero">
-      <div class="wrap hero-grid">
-        <div>
-          <p class="kicker">Tegucigalpa · datos ficticios</p>
-          <h1>Tu carro, listo para la calle</h1>
-          <p class="lede">Mecánica, frenos y pintura en un taller de demostración. Pedí la cotización por WhatsApp y adjuntá las fotos en el chat.</p>
-          <div class="acciones">
-            <a class="btn btn-primario" href="#cotizacion" data-wa-text="Hola, quiero cotizar un trabajo en el Taller Demo CotitoHN.">Pedir cotización</a>
-            <a class="btn btn-secundario" href="#portafolio">Ver antes y después</a>
-          </div>
-        </div>
-        <img src="img/hero.svg" width="800" height="600" alt="Ilustración de demostración: un carro en la bahía de un taller" fetchpriority="high">
+      <div class="hero-texto">
+        <p class="lugar">Colonia Satélite, San Pedro Sula</p>
+        <h1>Marvin Pavón endereza en la Satélite.</h1>
+        <p class="lede">Entrada de la colonia, frente a la pulpería La Esquina. Demo de CotitoHN: Marvin, la dirección y los precios «desde» son ficticios. La cotización sale por WhatsApp; las fotos del daño se adjuntan en el chat.</p>
+        <a class="btn" href="#cotizacion" data-wa-text="Hola, quiero cotizar un trabajo en el Taller Demo CotitoHN.">Pedir cotización</a>
+      </div>
+      <div class="hero-foto">
+        <picture>
+          <source type="image/avif" srcset="img/mosaico-800.avif 800w, img/mosaico-1600.avif 1600w" sizes="(min-width: 900px) 52vw, 100vw">
+          <source type="image/webp" srcset="img/mosaico-800.webp 800w, img/mosaico-1600.webp 1600w" sizes="(min-width: 900px) 52vw, 100vw">
+          <img src="img/mosaico-800.webp" width="1600" height="2133" alt="Puerta blanca sobre un muro de mosaico amarillo, con un letrero que dice taller mecánico, en Caracas. Foto de demostración: no es la bahía de Pavón." fetchpriority="high">
+        </picture>
       </div>
     </section>
 
     <section id="servicios" class="seccion">
-      <div class="wrap">
-        <h2>Servicios</h2>
-        <p class="intro">Precios de muestra, “desde”, en lempiras. El trabajo real se cotiza según el daño. Nada de esto es una oferta de un taller existente.</p>
-        <ul class="servicios">
-          <li>
-            <p class="desde">desde</p>
-            <p class="precio">L 450</p>
-            <h3>Cambio de aceite y filtro</h3>
-            <p>Mano de obra de demostración y filtro común.</p>
-          </li>
-          <li>
-            <p class="desde">desde</p>
-            <p class="precio">L 800</p>
-            <h3>Pastillas de freno</h3>
-            <p>Revisión del eje y cambio de pastillas comunes.</p>
-          </li>
-          <li>
-            <p class="desde">desde</p>
-            <p class="precio">L 550</p>
-            <h3>Alineación y balanceo</h3>
-            <p>Para que el volante deje de jalonear.</p>
-          </li>
-          <li>
-            <p class="desde">desde</p>
-            <p class="precio">L 350</p>
-            <h3>Diagnóstico electrónico</h3>
-            <p>Lectura de fallos. El repuesto se cotiza aparte.</p>
-          </li>
-          <li>
+      <div class="wrap orden">
+        <div class="orden-nota">
+          <h2>La orden, en la pizarra</h2>
+          <p>Todo va «desde», en lempiras, porque el daño manda. No es la lista de un taller que esté recibiendo carros.</p>
+        </div>
+        <div>
+          <article class="panel">
             <p class="desde">desde</p>
             <p class="precio">L 1,800</p>
-            <h3>Enderezado y pintura</h3>
-            <p>Un panel. El precio sube si hay más daño.</p>
-          </li>
-          <li>
-            <p class="desde">desde</p>
-            <p class="precio">L 950</p>
-            <h3>Suspensión</h3>
-            <p>Revisión y piezas comunes de muestra.</p>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <section id="portafolio" class="seccion seccion-suave">
-      <div class="wrap">
-        <h2>Antes y después</h2>
-        <p class="intro">Ilustraciones, no fotos de trabajos reales. Deslizá la barra o usá las flechas del teclado.</p>
-        <div class="comparadores">
-          <figure class="ba">
-            <figcaption>Puerta delantera: abolladura y luego enderezado con pintura.</figcaption>
-            <div class="ba-frame" style="--pos: 55%">
-              <img src="img/despues-puerta.svg" width="800" height="500" alt="Después: ilustración de una puerta pareja, pintada" loading="lazy" decoding="async">
-              <div class="ba-before">
-                <img src="img/antes-puerta.svg" width="800" height="500" alt="Antes: ilustración de una puerta con abolladura y rayón" loading="lazy" decoding="async">
-              </div>
-            </div>
-            <div class="ba-leyendas" aria-hidden="true">
-              <span>Antes</span>
-              <span>Después</span>
-            </div>
-            <label class="ba-label" for="ba-puerta">Comparar la puerta. El porcentaje es cuánto se ve del antes.</label>
-            <input id="ba-puerta" class="ba-range" type="range" min="0" max="100" value="55">
-          </figure>
-          <figure class="ba">
-            <figcaption>Faro: mica opaca y luego mica clara.</figcaption>
-            <div class="ba-frame" style="--pos: 48%">
-              <img src="img/despues-faro.svg" width="800" height="500" alt="Después: ilustración de un faro claro" loading="lazy" decoding="async">
-              <div class="ba-before">
-                <img src="img/antes-faro.svg" width="800" height="500" alt="Antes: ilustración de un faro opaco y rayado" loading="lazy" decoding="async">
-              </div>
-            </div>
-            <div class="ba-leyendas" aria-hidden="true">
-              <span>Antes</span>
-              <span>Después</span>
-            </div>
-            <label class="ba-label" for="ba-faro">Comparar el faro. El porcentaje es cuánto se ve del antes.</label>
-            <input id="ba-faro" class="ba-range" type="range" min="0" max="100" value="48">
-          </figure>
+            <h3>Enderezado y pintura de un panel</h3>
+            <p>Un solo panel. Si la abolladura pasa al siguiente, el precio se dice por WhatsApp, no en esta línea.</p>
+          </article>
+          <ul class="orden-lista">
+            <li>
+              <h3>Cambio de aceite y filtro</h3>
+              <p>Mano de obra de la demo y filtro común. El aceite depende del motor.</p>
+              <p class="precio"><span>desde</span> L 450</p>
+            </li>
+            <li>
+              <h3>Pastillas de freno</h3>
+              <p>Un eje, pastillas comunes. El disco, si hay que cambiarlo, va aparte.</p>
+              <p class="precio"><span>desde</span> L 800</p>
+            </li>
+            <li>
+              <h3>Alineación y balanceo</h3>
+              <p>Para cuando el volante jalonea en la recta.</p>
+              <p class="precio"><span>desde</span> L 550</p>
+            </li>
+            <li>
+              <h3>Diagnóstico electrónico</h3>
+              <p>La lectura del escáner. El repuesto no entra en este precio.</p>
+              <p class="precio"><span>desde</span> L 350</p>
+            </li>
+            <li>
+              <h3>Suspensión</h3>
+              <p>Revisión y piezas comunes de la ficha.</p>
+              <p class="precio"><span>desde</span> L 950</p>
+            </li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <section id="galeria" class="seccion">
-      <div class="wrap">
-        <h2>Galería</h2>
-        <p class="intro">Dibujos de la demo para mostrar el tipo de trabajo. No hay fotos de clientes.</p>
-        <ul class="galeria">
-          <li>
-            <figure>
-              <img src="img/bahia.svg" width="800" height="600" alt="Ilustración de un carro elevado en una bahía de taller" loading="lazy" decoding="async">
-              <figcaption>Bahía de servicio</figcaption>
-            </figure>
-          </li>
-          <li>
-            <figure>
-              <img src="img/aceite.svg" width="800" height="600" alt="Ilustración de un recipiente de aceite y una gota" loading="lazy" decoding="async">
-              <figcaption>Aceite y filtro</figcaption>
-            </figure>
-          </li>
-          <li>
-            <figure>
-              <img src="img/frenos.svg" width="800" height="600" alt="Ilustración de un disco de freno y una pastilla" loading="lazy" decoding="async">
-              <figcaption>Frenos</figcaption>
-            </figure>
-          </li>
-          <li>
-            <figure>
-              <img src="img/pintura.svg" width="800" height="600" alt="Ilustración de una pistola de pintura frente a un carro" loading="lazy" decoding="async">
-              <figcaption>Pintura de panel</figcaption>
-            </figure>
-          </li>
-        </ul>
+    <section id="portafolio" class="cinta-seccion">
+      <div class="wrap cinta-intro">
+        <h2 id="cinta-titulo" data-split>La cinta de enmascarar</h2>
+        <p>Deslizá la cinta o usá las flechas del teclado. A la izquierda, un carro en la banqueta de Naucalpan. A la derecha, el portón de piezas de un taller en Xochimilco. No es el mismo trabajo ni el local de Marvin: son dos fotos con licencia, para mostrar el comparador hasta que un cliente traiga el antes y el después de un panel.</p>
+      </div>
+      <figure class="ba">
+        <div class="ba-frame" style="--pos: 55%">
+          <picture class="ba-despues">
+            <source type="image/avif" srcset="img/porton-800.avif 800w, img/porton-1200.avif 1200w" sizes="100vw">
+            <source type="image/webp" srcset="img/porton-800.webp 800w, img/porton-1200.webp 1200w" sizes="100vw">
+            <img src="img/porton-800.webp" width="1200" height="1203" alt="Lado derecho de la cinta: portón cubierto de piezas de carro, en un taller de Xochimilco." loading="lazy" decoding="async">
+          </picture>
+          <div class="ba-before">
+            <picture>
+              <source type="image/avif" srcset="img/calle-800.avif 800w, img/calle-1200.avif 1200w" sizes="100vw">
+              <source type="image/webp" srcset="img/calle-800.webp 800w, img/calle-1200.webp 1200w" sizes="100vw">
+              <img src="img/calle-800.webp" width="1200" height="900" alt="Lado izquierdo de la cinta: hojalatería de calle en Naucalpan, un sedán con el capó abierto." loading="lazy" decoding="async">
+            </picture>
+          </div>
+          <span class="cinta" aria-hidden="true"></span>
+        </div>
+        <div class="ba-leyendas" aria-hidden="true">
+          <span>Naucalpan</span>
+          <span>Xochimilco</span>
+        </div>
+        <label class="ba-label" for="ba-puerta">Comparar las dos fotos. El porcentaje es cuánto se ve de la calle de Naucalpan.</label>
+        <input id="ba-puerta" class="ba-range" type="range" min="0" max="100" value="55">
+      </figure>
+    </section>
+
+    <section id="banco" class="seccion banco">
+      <div class="wrap banco-grid">
+        <figure class="banco-grande">
+          <picture>
+            <source type="image/avif" srcset="img/resortes-800.avif 800w, img/resortes-1600.avif 1600w" sizes="(min-width: 900px) 62vw, 100vw">
+            <source type="image/webp" srcset="img/resortes-800.webp 800w, img/resortes-1600.webp 1600w" sizes="(min-width: 900px) 62vw, 100vw">
+            <img src="img/resortes-800.webp" width="1600" height="1258" alt="Detalle del portón de Xochimilco: un resorte, una biela y un volante oxidado sobre malla verde." loading="lazy" decoding="async">
+          </picture>
+          <figcaption>El banco de piezas del mismo portón, en Xochimilco. No es el inventario de Pavón.</figcaption>
+        </figure>
+        <figure class="banco-chico">
+          <picture>
+            <source type="image/avif" srcset="img/frenos-800.avif 800w, img/frenos-1600.avif 1600w" sizes="(min-width: 900px) 28vw, 100vw">
+            <source type="image/webp" srcset="img/frenos-800.webp 800w, img/frenos-1600.webp 1600w" sizes="(min-width: 900px) 28vw, 100vw">
+            <img src="img/frenos-800.webp" width="1600" height="1200" alt="Disco de freno a la vista, con la rueda desmontada. Foto de demostración de un trabajo de frenos." loading="lazy" decoding="async">
+          </picture>
+          <figcaption>Así se ve el eje cuando las pastillas —desde L 800— no alcanzan.</figcaption>
+        </figure>
       </div>
     </section>
 
-    <section id="horarios" class="seccion seccion-suave">
-      <div class="wrap dos">
+    <section id="horarios" class="seccion horario">
+      <div class="wrap horario-layout">
         <div>
-          <h2>Horarios</h2>
-          <p class="intro">Horario inventado. El taller de esta página no recibe carros de verdad.</p>
+          <h2>Horario de la ficha</h2>
+          <p class="intro">Inventado. Este taller no recibe carros.</p>
           <table>
             <caption>Horario de atención de la demo</caption>
             <thead>
@@ -192,27 +174,30 @@
           </table>
         </div>
         <div id="ubicacion">
-          <h2>Ubicación</h2>
+          <h2>Dónde quedaría</h2>
           <address>
-            Colonia Demostración<br>
-            Tegucigalpa, Francisco Morazán<br>
+            Frente a la pulpería La Esquina<br>
+            entrada de la Colonia Satélite<br>
+            San Pedro Sula, Cortés<br>
             Honduras
           </address>
-          <p class="intro">Dirección ficticia. El mapa apunta a una zona genérica de Tegucigalpa, no a un taller real.</p>
+          <p class="intro">Dirección ficticia. El mapa marca la colonia, no una bahía.</p>
           <iframe
             class="mapa"
-            title="Mapa de demostración: zona genérica de Tegucigalpa, Honduras"
-            src="https://maps.google.com/maps?q=Tegucigalpa%2C%20Honduras&amp;hl=es&amp;z=12&amp;output=embed"
+            title="Mapa de demostración: Colonia Satélite, San Pedro Sula, Honduras. No marca un taller real."
+            src="https://maps.google.com/maps?q=Colonia%20Satelite%2C%20San%20Pedro%20Sula%2C%20Honduras&amp;hl=es&amp;z=14&amp;output=embed"
             loading="lazy"
-            referrerpolicy="no-referrer"></iframe>
-          <p><a href="https://www.google.com/maps?q=Tegucigalpa%2C%20Honduras" rel="noopener noreferrer">Abrir la zona en Google Maps</a></p>
+            referrerpolicy="no-referrer"
+            width="640"
+            height="360"></iframe>
+          <p><a href="https://www.google.com/maps?q=Colonia%20Satelite%2C%20San%20Pedro%20Sula%2C%20Honduras" rel="noopener noreferrer">Abrir la colonia en Google Maps</a></p>
         </div>
       </div>
     </section>
 
-    <section id="cotizacion" class="seccion">
+    <section id="cotizacion" class="seccion cotizacion">
       <div class="wrap estrecho">
-        <h2 id="titulo-cotizacion">Pedí tu cotización</h2>
+        <h2 id="titulo-cotizacion">Pedí el número</h2>
         <p class="intro">No hay servidor: nada se guarda ni se sube. Al enviar se abre WhatsApp con el texto listo. Las fotos se quedan en tu teléfono; hay que adjuntarlas en el chat de WhatsApp.</p>
         <noscript>
           <p class="aviso">Sin JavaScript no se arman las miniaturas ni el mensaje. Escribinos por WhatsApp y adjuntá las fotos en el chat.</p>
@@ -236,14 +221,14 @@
             <label for="dano">Descripción del daño</label>
             <textarea id="dano" name="dano" required maxlength="500" rows="4" placeholder="Ej. abolladura en la puerta delantera derecha y el faro opaco."></textarea>
           </div>
-          <div class="campo">
+          <div class="campo campo-archivo">
             <input id="fotos" name="fotos" class="archivo-input" type="file" accept="image/*" multiple aria-describedby="ayuda-fotos">
-            <label for="fotos" class="btn btn-secundario">Elegir fotos del daño</label>
+            <label for="fotos" class="btn btn-linea">Elegir fotos del daño</label>
             <p id="ayuda-fotos" class="ayuda">Elegí una o varias fotos. Solo se ven en esta página. Cuando se abra WhatsApp, adjuntálas vos con el clip del chat. No se envían solas.</p>
           </div>
           <ul id="miniaturas" class="miniaturas" aria-label="Miniaturas locales de las fotos elegidas"></ul>
           <p id="resumen-fotos" class="ayuda" aria-live="polite"></p>
-          <button type="submit" class="btn btn-primario">Enviar cotización por WhatsApp</button>
+          <button type="submit" class="btn">Enviar cotización por WhatsApp</button>
         </form>
         <div id="resultado" class="resultado" hidden>
           <p><strong>Listo.</strong> Abrimos WhatsApp con la cotización. Si la ventana no apareció, usá el enlace.</p>
@@ -258,16 +243,12 @@
     <div class="wrap">
       <p>Sitio de demostración — CotitoHN</p>
       <p class="legal">Precios, horarios, dirección y teléfono en la ficha son ficticios. WhatsApp de CotitoHN: +504 3395-7261.</p>
+      <p>Fotos con licencia libre, de otros lugares. <a href="../docs/creditos-fotos.md">Créditos de las fotos</a>.</p>
       <p><a href="../">Volver a las demos</a></p>
     </div>
   </footer>
 
-  <a class="wa-float" href="#cotizacion" data-wa-text="Hola, vi el Taller Demo CotitoHN y quiero una cotización.">
-    <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-      <path fill="currentColor" d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-4 3v-3H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/>
-    </svg>
-    <span>WhatsApp</span>
-  </a>
+  <a class="wa-float" href="#cotizacion" data-wa-text="Hola, vi el Taller Demo CotitoHN y quiero una cotización.">WhatsApp</a>
 
   <script src="js/config.js"></script>
   <script src="js/main.js"></script>

@@ -169,6 +169,54 @@ function iniciarCotizacion() {
   });
 }
 
+function cargarScript(src) {
+  return new Promise(function (resolve, reject) {
+    var script = document.createElement("script");
+    script.src = src;
+    script.onload = function () { resolve(); };
+    script.onerror = function () { reject(new Error(src)); };
+    document.body.appendChild(script);
+  });
+}
+
+function iniciarMovimiento() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (navigator.connection && navigator.connection.saveData) return;
+  var base = document.body.getAttribute("data-vendor") || "../vendor/gsap/";
+  var corto = window.matchMedia("(max-width: 700px)").matches;
+  cargarScript(base + "gsap.min.js")
+    .then(function () { return cargarScript(base + "ScrollTrigger.min.js"); })
+    .then(function () { return cargarScript(base + "SplitText.min.js"); })
+    .then(function () {
+      if (!window.gsap || !window.ScrollTrigger || !window.SplitText) return;
+      gsap.registerPlugin(ScrollTrigger, SplitText);
+      var titulo = document.querySelector("[data-split]");
+      if (titulo) {
+        var partes = new SplitText(titulo, { type: "chars", aria: "auto" });
+        gsap.from(partes.chars, {
+          y: 12,
+          duration: corto ? 0.3 : 0.48,
+          stagger: 0.012,
+          ease: "power3.out",
+          immediateRender: false,
+          scrollTrigger: { trigger: titulo, start: "top 88%" }
+        });
+      }
+      var cinta = document.querySelector(".cinta");
+      if (cinta) {
+        gsap.from(cinta, {
+          scaleY: 0.2,
+          transformOrigin: "top center",
+          duration: corto ? 0.3 : 0.5,
+          ease: "power3.out",
+          immediateRender: false,
+          scrollTrigger: { trigger: "#portafolio", start: "top 70%" }
+        });
+      }
+    })
+    .catch(function () {});
+}
+
 document.addEventListener("DOMContentLoaded", function () {
   assertNumero();
   aplicarEnlaces();
@@ -176,4 +224,5 @@ document.addEventListener("DOMContentLoaded", function () {
   iniciarComparadores();
   iniciarFotos();
   iniciarCotizacion();
+  iniciarMovimiento();
 });

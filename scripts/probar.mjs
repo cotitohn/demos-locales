@@ -124,12 +124,13 @@ async function prepararCaptura(page) {
   await page.waitForTimeout(1000);
 }
 
-async function exercise(browser, viewport, label, shot) {
+async function exercise(browser, viewport, label, shotPrefix, reduced) {
   const context = await browser.newContext({
     viewport,
     deviceScaleFactor: 1,
     isMobile: viewport.width < 500,
     hasTouch: viewport.width < 500,
+    reducedMotion: reduced ? "reduce" : "no-preference",
   });
   const page = await context.newPage();
   const consoleErrors = [];
@@ -165,12 +166,19 @@ async function exercise(browser, viewport, label, shot) {
   const portadaLinks = await checkLinks(page, context.request);
   const footer = await page.locator("footer").innerText();
   assert(footer.includes("Sitio de demostración — CotitoHN"), "falta el pie en la portada");
+  assert((await page.locator("h1").count()) === 1, "la portada no tiene un solo h1");
+  assert((await page.locator(".demo-ribbon").innerText()).trim() === "DEMO", "falta DEMO en la portada");
   const overflowHome = await page.evaluate(
     () => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1
   );
   assert(!overflowHome, "la portada se desborda en horizontal");
   reportConsole("portada");
   log("  portada: pie ok, " + portadaLinks + " recursos internos ok");
+  if (shotPrefix) {
+    await prepararCaptura(page);
+    await page.screenshot({ path: `${ARTIFACTS}/portada-${shotPrefix}.png`, fullPage: true });
+    log("  captura: " + ARTIFACTS + "/portada-" + shotPrefix + ".png");
+  }
 
   await open("/barberia/");
   const barberLinks = await checkLinks(page, context.request);
@@ -181,10 +189,12 @@ async function exercise(browser, viewport, label, shot) {
     (await page.locator("footer").innerText()).includes("Sitio de demostración — CotitoHN"),
     "falta el pie en la barbería"
   );
-  if (shot) {
+  assert((await page.locator("h1").count()) === 1, "la barbería no tiene un solo h1");
+  assert((await page.locator(".demo-ribbon").innerText()).trim() === "DEMO", "falta DEMO en la barbería");
+  if (shotPrefix) {
     await prepararCaptura(page);
-    await page.screenshot({ path: `${ARTIFACTS}/barberia-movil.png`, fullPage: true });
-    log("  captura: " + ARTIFACTS + "/barberia-movil.png");
+    await page.screenshot({ path: `${ARTIFACTS}/barberia-${shotPrefix}.png`, fullPage: true });
+    log("  captura: " + ARTIFACTS + "/barberia-" + shotPrefix + ".png");
   }
   const menuButton = page.getByRole("button", { name: "Menú" });
   if (await menuButton.isVisible()) {
@@ -243,10 +253,12 @@ async function exercise(browser, viewport, label, shot) {
     (await page.locator("footer").innerText()).includes("Sitio de demostración — CotitoHN"),
     "falta el pie en el taller"
   );
-  if (shot) {
+  assert((await page.locator("h1").count()) === 1, "el taller no tiene un solo h1");
+  assert((await page.locator(".demo-ribbon").innerText()).trim() === "DEMO", "falta DEMO en el taller");
+  if (shotPrefix) {
     await prepararCaptura(page);
-    await page.screenshot({ path: `${ARTIFACTS}/taller-movil.png`, fullPage: true });
-    log("  captura: " + ARTIFACTS + "/taller-movil.png");
+    await page.screenshot({ path: `${ARTIFACTS}/taller-${shotPrefix}.png`, fullPage: true });
+    log("  captura: " + ARTIFACTS + "/taller-" + shotPrefix + ".png");
   }
   const before = await page.locator("#ba-puerta").inputValue();
   await page.locator("#ba-puerta").focus();
@@ -326,9 +338,13 @@ async function main() {
       args: ["--no-sandbox", "--disable-dev-shm-usage"],
     });
     log("Viewport móvil 390×844");
-    await exercise(browser, { width: 390, height: 844 }, "Móvil", true);
-    log("Viewport escritorio 1280×800");
-    await exercise(browser, { width: 1280, height: 800 }, "Escritorio", false);
+    await exercise(browser, { width: 390, height: 844 }, "Móvil", "390", false);
+    log("Viewport escritorio 1440×900");
+    await exercise(browser, { width: 1440, height: 900 }, "Escritorio", "1440", false);
+    log("Viewport móvil 390×844 con prefers-reduced-motion");
+    await exercise(browser, { width: 390, height: 844 }, "Móvil reducido", "390-reduced", true);
+    log("Viewport escritorio 1440×900 con prefers-reduced-motion");
+    await exercise(browser, { width: 1440, height: 900 }, "Escritorio reducido", "1440-reduced", true);
     log("Resultado: sin errores de consola propios, sin enlaces internos rotos, wa.me codificado.");
   } finally {
     if (browser) await browser.close();
