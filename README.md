@@ -1,2 +1,98 @@
-# demos-locales
-Sitios de demostración de CotitoHN (barbería y taller, datos ficticios)
+# Demos de venta — CotitoHN
+
+Sitios estáticos de demostración para mostrar por WhatsApp cómo se vería la página de un negocio local. Hay dos ejemplos ficticios:
+
+- **Barbería Demo CotitoHN** en `barberia/`
+- **Taller Demo CotitoHN** en `taller/`
+
+La portada (`index.html`) enlaza a las dos. Precios, horarios, dirección y teléfono son inventados. No representan un negocio real.
+
+Cuando el repositorio `demos-locales` se publica con GitHub Pages desde la raíz de `main`, las direcciones quedan así:
+
+- https://cotitohn.github.io/demos-locales/
+- https://cotitohn.github.io/demos-locales/barberia/
+- https://cotitohn.github.io/demos-locales/taller/
+
+Los enlaces del sitio son relativos para que funcionen en esa ruta.
+
+## Verlo en local
+
+Desde la raíz del repositorio:
+
+```bash
+python -m http.server
+```
+
+Abrí http://127.0.0.1:8000/ en el navegador. Entrá a la barbería o al taller desde la portada.
+
+Conviene usar un servidor y no abrir el HTML con doble clic: así las rutas relativas se comportan igual que en GitHub Pages.
+
+## Cambiar el número de WhatsApp
+
+Cada demo tiene **una** constante, nada más:
+
+- `barberia/js/config.js`
+- `taller/js/config.js`
+
+```javascript
+const WHATSAPP_NUMBER = "50400000000";
+```
+
+Reemplazá `50400000000` por el número del negocio: código de país y los 8 dígitos del celular, todo junto, sin `+`, espacios ni guiones. Para Honduras el código es 504.
+
+Al cargar la página, el JavaScript arma los enlaces `https://wa.me/NUMERO?text=...` con `encodeURIComponent`. No hace falta pegar el número en el HTML.
+
+## Cambiar los textos
+
+- Los textos visibles (títulos, servicios, precios, horarios, dirección) están en `barberia/index.html` y `taller/index.html`.
+- El mensaje de los botones de WhatsApp está en el atributo `data-wa-text` de cada enlace.
+- El mensaje que arma la reserva está en `barberia/js/main.js`.
+- El mensaje que arma la cotización está en `taller/js/main.js`.
+
+Los precios de la barbería van como `L 150`. En el taller van como `desde L 450`.
+
+## Publicar en GitHub Pages
+
+1. Fusioná este trabajo en la rama `main` (no se publica solo con el pull request).
+2. En el repositorio de GitHub: **Settings → Pages**.
+3. En **Build and deployment**, elegí **Deploy from a branch**.
+4. Rama `main` y carpeta **/ (root)**. Guardá.
+5. Esperá a que el sitio quede en verde y compartí las tres direcciones de arriba.
+
+El archivo `.nojekyll` de la raíz le dice a GitHub Pages que no procese el sitio con Jekyll y que publique los archivos tal como están.
+
+## Qué incluye cada demo
+
+La barbería tiene portada con llamada a la acción, servicios con precio en lempiras, galería, horarios, mapa, botón flotante de WhatsApp y un formulario de reserva (nombre, servicio, fecha, hora y notas). Al enviar, se abre WhatsApp con el mensaje escrito.
+
+El taller repite esa base (servicios “desde L …”, galería, horarios, mapa y WhatsApp) y suma un comparador de antes y después con deslizador, y un formulario de cotización (nombre, vehículo, año, daño y fotos). Las fotos solo se muestran como miniaturas en la página. Hay que adjuntarlas en el chat de WhatsApp; no se suben a ningún servidor.
+
+## Comprobaciones
+
+```bash
+python3 scripts/validar.py
+```
+
+Revisa el pie de página, que el HTML cierre bien, que los enlaces internos existan y que el WhatsApp de demostración sea el placeholder.
+
+La prueba en navegador (consola, enlaces y mensajes de WhatsApp en móvil 390×844 y en escritorio) está en `scripts/probar.mjs`. Hace falta Node y Playwright, y usa el Chrome del sistema:
+
+```bash
+npm install --no-save playwright
+node scripts/probar.mjs
+```
+
+## Ilustraciones
+
+Las imágenes son SVG dibujados para estas demos. No hay fotos de stock ni enlaces a imágenes externas, así que no hace falta un archivo de créditos.
+
+## Limitaciones
+
+- No hay backend. La reserva y la cotización no se guardan: solo abren WhatsApp.
+- Las fotos de la cotización no se adjuntan solas. La persona tiene que agregarlas en el chat.
+- El número `50400000000` no recibe mensajes. Hay que cambiarlo antes de usar la demo con un cliente de verdad.
+- El mapa es un iframe de Google apuntando a “Tegucigalpa, Honduras”. Necesita internet y puede mostrar el aviso de cookies de Google. No marca un local real.
+- Los precios, horarios y la colonia “Demostración” son ficticios.
+- No hay pagos, inventario ni confirmación de que el mensaje se haya enviado.
+- Si el navegador bloquea ventanas emergentes, el enlace “Abrir WhatsApp de nuevo” sirve para el mismo mensaje.
+- El comparador muestra ilustraciones, no trabajos reales de un taller.
